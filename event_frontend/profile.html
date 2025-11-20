@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <a href="events.html">Back</a>
+  </header>
+  <main class="container">
+    <h2>Your Profile</h2>
+    <form id="profileForm">
+      <label>Name<input name="name" required></label>
+      <label>Phone<input name="phoneNumber"></label>
+      <button type="submit">Update</button>
+    </form>
+    <div id="msg"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    (async function(){
+      const profile = await getProfile();
+      if (profile && profile._id) {
+        document.querySelector('[name=name]').value = profile.name || '';
+        document.querySelector('[name=phoneNumber]').value = profile.phoneNumber || '';
+      }
+      document.getElementById('profileForm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const body = Object.fromEntries(new FormData(e.target).entries());
+        const res = await updateProfile(body);
+        showMsg(res.message || 'Updated');
+      });
+    })();
+  </script>
+</body>
+</html>

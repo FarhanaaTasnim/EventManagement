@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edit Event</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h2>Edit Event</h2>
+    <form id="editForm"></form>
+    <div id="msg"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) document.getElementById('editForm').innerText = 'No ID provided';
+    else populateEditForm(id);
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      const res = await updateEvent(id, body);
+      if (res && res._id) window.location = `event.html?id=${id}`;
+      else showMsg(res.message || 'Failed to update');
+    });
+  </script>
+</body>
+</html>

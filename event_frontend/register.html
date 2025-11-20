@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Event Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label>Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Phone<input name="phoneNumber" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="login.html">Login</a></p>
+    <div id="msg"></div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

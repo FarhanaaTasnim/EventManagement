@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Details</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="events.html">← Back to events</a>
+  <main class="container">
+    <div id="event"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    // expects ?id=EVENT_ID
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) document.getElementById('event').innerText = 'No event id provided.';
+    else loadEvent(id);
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create Event</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <a href="events.html">Back</a>
+  </header>
+  <main class="container">
+    <h2>Create Event</h2>
+    <form id="createForm">
+      <label>Title<input name="title" required></label>
+      <label>Description<textarea name="description" required></textarea></label>
+      <label>Date<input type="date" name="date" required></label>
+      <label>Time<input type="time" name="time" required></label>
+      <label>Location<input name="location" required></label>
+      <label>Organizer Name<input name="organizerName" required></label>
+      <label>Banner (URL)<input name="eventBanner" placeholder="https://... (or leave blank)"></label>
+      <button type="submit">Create</button>
+    </form>
+    <div id="msg"></div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script>
+    document.getElementById('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      const res = await createEvent(body);
+      if (res && res._id) {
+        window.location = `event.html?id=${res._id}`;
+      } else showMsg(res.message || 'Failed to create');
+    });
+  </script>
+</body>
+</html>
